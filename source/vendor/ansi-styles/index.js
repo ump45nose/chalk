@@ -226,7 +226,10 @@ function assembleStyles() {
 					blue = (remainder % 6) / 5;
 				}
 
-				const value = Math.max(red, green, blue) * 2;
+				// Round like color-convert's rgb.ansi16 (HSV V / 50). Without
+				// rounding, grayscale codes 232-255 top out at ~1.87 and never
+				// promote to the bright ANSI-16 codes (90-97).
+				const value = Math.round(Math.max(red, green, blue) * 2);
 
 				if (value === 0) {
 					return 30;
