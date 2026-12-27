@@ -79,12 +79,15 @@ test('support variable number of arguments', () => {
 	assert.equal(chalk.red('foo', 'bar'), '\u{1B}[31mfoo bar\u{1B}[39m');
 });
 
-test('convert multiple arguments the same way regardless of their count', () => {
+test('convert arguments the same way regardless of their count', () => {
 	const object = {
 		valueOf: () => 42,
 		toString: () => 'string',
 	};
 
+	assert.equal(chalk.red(object), '\u{1B}[31mstring\u{1B}[39m');
+	assert.equal(chalk.red(null), '');
+	assert.equal(chalk.red(undefined), '');
 	assert.equal(chalk.red(null, 'foo'), '\u{1B}[31m foo\u{1B}[39m');
 	assert.equal(chalk.red('foo', undefined), '\u{1B}[31mfoo \u{1B}[39m');
 	assert.equal(chalk.red('foo', object), '\u{1B}[31mfoo string\u{1B}[39m');
