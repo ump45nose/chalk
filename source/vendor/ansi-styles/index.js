@@ -235,7 +235,10 @@ function assembleStyles() {
 				// eslint-disable-next-line no-bitwise
 				let result = 30 + ((Math.round(blue) << 2) | (Math.round(green) << 1) | Math.round(red));
 
-				if (value === 2) {
+				// Promote colors at or above 75% brightness (value 1.5 of 2) to the bright
+				// variant, matching color-convert's `rgb.ansi16` rounding. Grayscale
+				// shades never reach 2, so an exact check leaves the ramp dim.
+				if (value >= 1.5) {
 					result += 60;
 				}
 
